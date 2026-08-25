@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sen Restaurant | Modern Japanese Dining in Singapore</title>
+<meta name="description" content="Discover Sen Restaurant at 28 Penhas Road, Singapore — Japanese-inspired noodles, donburi, sashimi, sides and more in a warm contemporary setting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F7F2E7;
+  --cream:#EFE6D4;
+  --beige:#E4D8C0;
+  --espresso:#3B2A20;
+  --charcoal:#1C1712;
+  --pink:#D9B7AE;
+  --sage:#707A5E;
+  --line:rgba(59,42,32,0.16);
+  --line-light:rgba(247,242,231,0.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ivory);
+  color:var(--charcoal);
+  font-family:'Manrope',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+.serif{font-family:'Cormorant Garamond',serif;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif; font-weight:500; line-height:1.08; letter-spacing:-0.005em;}
+.jp{font-family:'Noto Serif JP',serif;}
+a{color:inherit; text-decoration:none;}
+img{display:block; width:100%; height:100%; object-fit:cover;}
+button{font-family:inherit; cursor:pointer; background:none; border:none;}
+.eyebrow{font-size:0.7rem; letter-spacing:0.28em; text-transform:uppercase; font-weight:600; color:var(--espresso);}
+.eyebrow.on-dark{color:var(--pink);}
+.max{max-width:1240px; margin:0 auto; padding-left:6vw; padding-right:6vw;}
+section{position:relative;}
+.dark{background:var(--charcoal); color:var(--ivory);}
+.dark .eyebrow{color:var(--pink);}
+::selection{background:var(--espresso); color:var(--ivory);}
+:focus-visible{outline:2px solid var(--espresso); outline-offset:3px;}
+.dark :focus-visible{outline-color:var(--pink);}
+
+/* ---------- ensō signature ---------- */
+.enso{width:64px; height:64px; margin:0 auto 22px;}
+.enso path{
+  fill:none; stroke:var(--espresso); stroke-width:2.4; stroke-linecap:round;
+  stroke-dasharray:230; stroke-dashoffset:230;
+  transition:stroke-dashoffset 1.4s cubic-bezier(.4,.1,.2,1);
+}
+.dark .enso path{stroke:var(--pink);}
+.enso.in path{stroke-dashoffset:0;}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:14px 30px;
+  font-size:0.76rem; letter-spacing:0.16em; text-transform:uppercase; font-weight:600;
+  border:1px solid var(--espresso); color:var(--espresso);
+  border-radius:1px;
+  transition:background .4s ease, color .4s ease, transform .25s ease;
+  white-space:nowrap;
+}
+.btn:hover{background:var(--espresso); color:var(--ivory); transform:translateY(-1px);}
+.btn.solid{background:var(--espresso); color:var(--ivory);}
+.btn.solid:hover{background:var(--charcoal);}
+.btn.on-dark{border-color:var(--ivory); color:var(--ivory);}
+.btn.on-dark:hover{background:var(--ivory); color:var(--charcoal);}
+.btn.on-dark.solid{background:var(--pink); color:var(--charcoal); border-color:var(--pink);}
+.btn.on-dark.solid:hover{background:var(--ivory);}
+.btn .arrow{transition:transform .3s ease;}
+.btn:hover .arrow{transform:translateX(4px);}
+
+/* ---------- header ---------- */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:80;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:26px 6vw;
+  transition:background .4s ease, padding .4s ease, box-shadow .4s ease, color .4s ease;
+  color:var(--ivory);
+}
+header.scrolled{
+  background:rgba(247,242,231,0.94); backdrop-filter:blur(8px);
+  padding:16px 6vw; box-shadow:0 6px 24px rgba(0,0,0,0.06);
+  color:var(--espresso);
+}
+.brand{font-family:'Cormorant Garamond',serif; font-size:1.5rem; letter-spacing:0.32em; font-weight:600;}
+nav.desktop-nav{display:none; gap:38px; align-items:center;}
+@media(min-width:900px){nav.desktop-nav{display:flex;}}
+nav.desktop-nav a{font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; opacity:0.85; position:relative; padding-bottom:3px;}
+nav.desktop-nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .3s ease;}
+nav.desktop-nav a:hover::after{width:100%;}
+nav.desktop-nav a:hover{opacity:1;}
+.header-right{display:flex; align-items:center; gap:18px;}
+.hamburger{display:flex; flex-direction:column; gap:5px; width:26px;}
+@media(min-width:900px){.hamburger{display:none;}}
+.hamburger span{height:1px; background:currentColor; display:block; transition:transform .3s ease, opacity .3s ease;}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+header .btn{display:none;}
+@media(min-width:900px){header .btn{display:inline-flex;}}
+
+#mobileNav{
+  position:fixed; inset:0; background:var(--charcoal); z-index:70;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px;
+  transform:translateY(-100%); transition:transform .5s cubic-bezier(.4,0,.2,1);
+}
+#mobileNav.open{transform:translateY(0);}
+#mobileNav a{color:var(--ivory); font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:400;}
+#mobileNav .btn{margin-top:10px;}
+
+/* ---------- photo slot (single-image upload) ---------- */
+.photo-slot{
+  position:relative; overflow:hidden; background:var(--beige);
+  background-image:
+    repeating-linear-gradient(135deg, rgba(59,42,32,0.05) 0 2px, transparent 2px 14px);
+  cursor:pointer;
+}
+.photo-slot .slot-cta{display:none;}
+.photo-slot img{position:absolute; inset:0; opacity:0; transition:opacity .5s ease;}
+.photo-slot.filled img{opacity:1;}
+.photo-slot .slot-cta{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; color:var(--espresso); transition:opacity .35s ease, background .35s ease;
+  background:rgba(247,242,231,0.35);
+}
+.photo-slot.filled .slot-cta{opacity:0; background:rgba(28,23,18,0.28);}
+.photo-slot.filled:hover .slot-cta{opacity:1;}
+.photo-slot .slot-cta svg{width:26px; height:26px;}
+.photo-slot .slot-cta span{font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;}
+.photo-slot.filled .slot-cta span{color:var(--ivory);}
+.photo-slot.filled .slot-cta svg circle,.photo-slot.filled .slot-cta svg path{stroke:var(--ivory);}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; min-height:100vh; display:flex; align-items:flex-end;
+  overflow:hidden;
+}
+.hero .photo-slot{position:absolute; inset:0;}
+.hero .photo-slot img{transform:scale(1.06); transition:transform 12s ease, opacity .5s ease;}
+.hero.zoomed .photo-slot img{transform:scale(1);}
+.hero-scrim{position:absolute; inset:0; background:linear-gradient(180deg, rgba(28,23,18,0.55) 0%, rgba(28,23,18,0.25) 40%, rgba(28,23,18,0.75) 100%); z-index:2;}
+.hero-content{position:relative; z-index:3; padding:0 6vw 90px; max-width:720px; color:var(--ivory);}
+.hero-content .brand-mark{font-family:'Cormorant Garamond',serif; letter-spacing:0.4em; font-size:0.95rem; color:var(--pink); margin-bottom:22px;}
+.hero-content h1{font-size:clamp(2.6rem,6.4vw,4.6rem); font-style:italic; font-weight:400; margin-bottom:28px;}
+.hero-content .lede{font-size:1.02rem; font-weight:300; opacity:0.9; max-width:440px; margin-bottom:36px; line-height:1.7;}
+.hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:30px;}
+.hero-loc{font-size:0.75rem; letter-spacing:0.1em; opacity:0.75;}
+.scroll-indicator{
+  position:absolute; bottom:36px; right:6vw; z-index:3; color:var(--ivory);
+  display:flex; flex-direction:column; align-items:center; gap:10px; font-size:0.65rem; letter-spacing:0.2em; opacity:0.8;
+}
+.scroll-indicator .dot{width:1px; height:38px; background:linear-gradient(var(--pink),transparent); animation:sc 2.2s ease-in-out infinite;}
+@keyframes sc{0%,100%{opacity:0.25;}50%{opacity:1;}}
+
+/* ---------- intro ---------- */
+.intro{padding:150px 0 130px;}
+.intro-grid{display:grid; grid-template-columns:1fr; gap:60px; align-items:center;}
+@media(min-width:900px){.intro-grid{grid-template-columns:0.85fr 1.15fr; gap:8vw;}}
+.intro-slot{aspect-ratio:4/5; border-radius:2px;}
+.intro-text .jp-accent{font-size:2.4rem; color:var(--pink); margin-bottom:18px; display:block;}
+.intro-text h2{font-size:clamp(2.1rem,4.4vw,3.4rem); font-style:italic; margin:14px 0 28px;}
+.intro-text p{max-width:460px; font-size:1.02rem; line-height:1.85; color:var(--espresso); opacity:0.85;}
+
+/* ---------- signatures ---------- */
+.signatures{padding:120px 0;}
+.sig-head{max-width:600px; margin-bottom:70px;}
+.sig-head h2{font-size:clamp(2.1rem,4.4vw,3.2rem); font-style:italic; margin:14px 0 12px;}
+.sig-head p{opacity:0.8; font-size:1rem;}
+.sig-grid{display:grid; grid-template-columns:1fr; gap:44px 34px;}
+@media(min-width:680px){.sig-grid{grid-template-columns:1fr 1fr;}}
+@media(min-width:1080px){.sig-grid{grid-template-columns:repeat(3,1fr);}}
+.sig-card{cursor:pointer;}
+.sig-slot{aspect-ratio:4/3; border-radius:2px; margin-bottom:18px; position:relative;}
+.sig-slot .zoom-img{position:absolute; inset:0;}
+.sig-card:hover .sig-slot img{transform:scale(1.07);}
+.sig-slot img{transition:transform .7s ease;}
+.sig-card .row{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+.sig-card h3{font-size:1.35rem; font-weight:500;}
+.sig-card .price{font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--espresso); font-size:1.02rem; white-space:nowrap;}
+.sig-card .desc{font-size:0.86rem; opacity:0.7; margin-top:6px; line-height:1.55;}
+.sig-card .view-link{font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; margin-top:14px; display:inline-block; border-bottom:1px solid var(--espresso); padding-bottom:2px;}
+
+/* ---------- menu ---------- */
+.menu-section{padding:120px 0;}
+.menu-head{text-align:center; max-width:620px; margin:0 auto 56px;}
+.menu-head h2{font-size:clamp(2.1rem,4.4vw,3.2rem); font-style:italic; margin:14px 0 14px; color:var(--ivory);}
+.menu-tabs{display:flex; justify-content:center; gap:0; flex-wrap:wrap; margin-bottom:60px; border-bottom:1px solid var(--line-light);}
+.menu-tab{
+  padding:16px 26px; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; font-weight:600;
+  color:var(--ivory); opacity:0.55; position:relative; transition:opacity .3s ease;
+}
+.menu-tab::after{content:'';position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--pink); transform:scaleX(0); transition:transform .3s ease;}
+.menu-tab.active{opacity:1;}
+.menu-tab.active::after{transform:scaleX(1);}
+.menu-panel{display:none; max-width:820px; margin:0 auto;}
+.menu-panel.active{display:block; animation:fadein .5s ease;}
+@keyframes fadein{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+.menu-item{
+  display:flex; justify-content:space-between; align-items:baseline; gap:20px;
+  padding:20px 4px; border-bottom:1px solid var(--line-light); cursor:pointer;
+  transition:padding-left .3s ease;
+}
+.menu-item:hover{padding-left:10px;}
+.menu-item .mi-name{font-family:'Cormorant Garamond',serif; font-size:1.28rem; color:var(--ivory);}
+.menu-item .mi-note{font-size:0.78rem; opacity:0.55; margin-top:4px;}
+.menu-item .mi-price{font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--pink); text-align:right; white-space:nowrap; font-size:1rem; line-height:1.5;}
+.menu-item .mi-price small{display:block; font-size:0.62rem; opacity:0.65; letter-spacing:0.08em; text-transform:uppercase; font-family:'Manrope',sans-serif; font-style:normal;}
+.sets-note{color:var(--ivory); opacity:0.7; font-size:0.88rem; text-align:center; margin-top:40px; line-height:1.7;}
+.set-sides{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:24px;}
+.set-side-pill{border:1px solid var(--line-light); color:var(--ivory); font-size:0.75rem; padding:8px 16px; border-radius:20px; opacity:0.85;}
+
+/* ---------- modal ---------- */
+#dishModal{position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center; padding:4vw;}
+#dishModal.open{display:flex;}
+#dishModal .modal-overlay{position:absolute; inset:0; background:rgba(28,23,18,0.7);}
+.modal-box{
+  position:relative; background:var(--ivory); max-width:760px; width:100%; max-height:88vh; overflow:auto;
+  border-radius:2px; display:grid; grid-template-columns:1fr; opacity:0; transform:scale(0.96); transition:opacity .35s ease, transform .35s ease;
+}
+#dishModal.open .modal-box{opacity:1; transform:scale(1);}
+@media(min-width:640px){.modal-box{grid-template-columns:1fr 1fr;}}
+.modal-box .photo-slot{aspect-ratio:1/1;}
+.modal-info{padding:38px 34px;}
+.modal-info h3{font-size:1.8rem; font-style:italic; margin-bottom:10px;}
+.modal-info .price{font-family:'Cormorant Garamond',serif; color:var(--espresso); font-size:1.1rem; margin-bottom:18px;}
+.modal-info p{font-size:0.92rem; line-height:1.75; opacity:0.8; margin-bottom:24px;}
+.modal-close{position:absolute; top:16px; right:16px; z-index:2; width:34px; height:34px; border-radius:50%; background:var(--charcoal); color:var(--ivory); display:flex; align-items:center; justify-content:center; font-size:1.1rem;}
+
+/* ---------- atmosphere / interior ---------- */
+.atmosphere{position:relative; min-height:80vh; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden;}
+.atmosphere .photo-slot{position:absolute; inset:0;}
+.atmosphere-scrim{position:absolute; inset:0; background:rgba(28,23,18,0.55); z-index:2;}
+.atmosphere-content{position:relative; z-index:3; color:var(--ivory); max-width:620px; padding:0 6vw;}
+.atmosphere-content h2{font-size:clamp(2rem,4.6vw,3.2rem); font-style:italic; margin:16px 0 20px;}
+.atmosphere-content p{opacity:0.85; font-size:1rem; line-height:1.7; margin-bottom:34px;}
+
+.step-inside{padding:130px 0;}
+.si-grid{display:grid; grid-template-columns:1fr; gap:56px; align-items:center;}
+@media(min-width:900px){.si-grid{grid-template-columns:1fr 1fr; gap:7vw;}}
+.si-slot{aspect-ratio:4/5; border-radius:2px;}
+.si-text h2{font-size:clamp(2rem,4.4vw,3rem); font-style:italic; margin:14px 0 20px;}
+.si-text p{font-size:1rem; line-height:1.8; opacity:0.82; max-width:440px; margin-bottom:26px;}
+.si-addr{font-size:0.95rem; line-height:1.6; margin-bottom:30px;}
+.si-addr b{display:block; font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:500;}
+
+/* ---------- gallery ---------- */
+.gallery-section{padding:120px 0;}
+.gallery-head{max-width:640px; margin-bottom:20px;}
+.gallery-head h2{font-size:clamp(2.1rem,4.4vw,3.2rem); font-style:italic; margin:14px 0 14px;}
+.gallery-head p{opacity:0.75; font-size:0.98rem; line-height:1.7; margin-bottom:10px;}
+.gallery-filters{display:flex; gap:10px; flex-wrap:wrap; margin:34px 0 40px;}
+.gfilter{
+  padding:9px 18px; border:1px solid var(--line); font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase;
+  border-radius:20px; opacity:0.7; transition:all .3s ease;
+}
+.gfilter.active{background:var(--espresso); color:var(--ivory); border-color:var(--espresso); opacity:1;}
+.masonry{columns:2; column-gap:14px;}
+@media(min-width:720px){.masonry{columns:3;}}
+.masonry-item{break-inside:avoid; margin-bottom:14px; position:relative;}
+.masonry-item .photo-slot{border-radius:2px; overflow:hidden;}
+.masonry-item[data-h="tall"] .photo-slot{aspect-ratio:3/4.6;}
+.masonry-item[data-h="med"] .photo-slot{aspect-ratio:3/3.6;}
+.masonry-item[data-h="short"] .photo-slot{aspect-ratio:4/3;}
+.masonry-item .photo-slot img{transition:transform .6s ease, opacity .5s ease;}
+.masonry-item .photo-slot.filled:hover img{transform:scale(1.05);}
+.masonry-item .cat-tag{position:absolute; bottom:10px; left:10px; z-index:5; font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ivory); background:rgba(28,23,18,0.55); padding:4px 10px; border-radius:12px; pointer-events:none;}
+.add-more-tile{
+  border:1px dashed var(--line); border-radius:2px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; padding:30px 10px; aspect-ratio:4/3; cursor:pointer; color:var(--espresso); opacity:0.75; transition:opacity .3s ease;
+}
+.add-more-tile{display:none;}
+.add-more-tile:hover{opacity:1;}
+.add-more-tile svg{width:22px; height:22px;}
+.add-more-tile span{font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase;}
+
+/* lightbox */
+#lightbox{position:fixed; inset:0; background:rgba(20,16,13,0.95); z-index:220; display:none; align-items:center; justify-content:center;}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:86vw; max-height:80vh; object-fit:contain;}
+#lightbox .lb-close{position:absolute; top:26px; right:32px; color:var(--ivory); font-size:1.7rem;}
+#lightbox .lb-nav{position:absolute; top:50%; transform:translateY(-50%); color:var(--ivory); font-size:2rem; padding:14px; opacity:0.7; transition:opacity .3s ease;}
+#lightbox .lb-nav:hover{opacity:1;}
+#lightbox .lb-prev{left:18px;}
+#lightbox .lb-next{right:18px;}
+#lightbox .lb-counter{position:absolute; bottom:28px; left:50%; transform:translateX(-50%); color:var(--ivory); font-size:0.75rem; letter-spacing:0.1em;}
+
+/* ---------- reservation ---------- */
+.reservation{padding:130px 0;}
+.res-grid{display:grid; grid-template-columns:1fr; gap:60px;}
+@media(min-width:960px){.res-grid{grid-template-columns:0.85fr 1.15fr; gap:8vw;}}
+.res-intro h2{font-size:clamp(2.1rem,4.6vw,3.3rem); font-style:italic; margin:14px 0 20px;}
+.res-intro p{opacity:0.8; font-size:1rem; line-height:1.8; max-width:400px; margin-bottom:24px;}
+.res-call{font-size:0.92rem; margin-top:10px;}
+.res-call a{border-bottom:1px solid var(--espresso); padding-bottom:1px;}
+.res-form{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+.field{display:flex; flex-direction:column; gap:8px;}
+.field.full{grid-column:1/-1;}
+.field label{font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; opacity:0.65;}
+.field input, .field textarea{
+  border:none; border-bottom:1px solid var(--line); background:transparent; padding:10px 2px;
+  font-family:'Manrope',sans-serif; font-size:0.95rem; color:var(--charcoal); transition:border-color .3s ease;
+}
+.field input:focus, .field textarea:focus{border-color:var(--espresso); outline:none;}
+.field textarea{resize:vertical; min-height:70px;}
+.res-form .btn{grid-column:1/-1; justify-self:start; margin-top:10px;}
+.res-confirm{display:none; text-align:center; padding:50px 20px;}
+.res-confirm.show{display:block;}
+.res-confirm .enso{width:56px; height:56px;}
+.res-confirm h3{font-size:1.6rem; font-style:italic; margin-bottom:10px;}
+.res-confirm p{opacity:0.75; font-size:0.92rem; max-width:380px; margin:0 auto; line-height:1.7;}
+
+/* ---------- location ---------- */
+.location{padding:120px 0;}
+.loc-grid{display:grid; grid-template-columns:1fr; gap:50px;}
+@media(min-width:920px){.loc-grid{grid-template-columns:0.9fr 1.1fr; gap:7vw;}}
+.loc-card h2{font-size:clamp(2rem,4.4vw,2.9rem); font-style:italic; margin:14px 0 26px;}
+.rating-row{display:flex; align-items:center; gap:14px; margin-bottom:30px;}
+.rating-row .stars{color:var(--espresso); font-family:'Cormorant Garamond',serif; font-size:1.3rem;}
+.rating-row .count{font-size:0.82rem; opacity:0.65;}
+.loc-detail{border-top:1px solid var(--line); padding:18px 0; display:flex; gap:18px; font-size:0.94rem;}
+.loc-detail:last-of-type{border-bottom:1px solid var(--line);}
+.loc-detail .label{min-width:100px; font-weight:600; letter-spacing:0.02em;}
+.loc-detail .opening-note{opacity:0.75; font-size:0.88rem;}
+.loc-ctas{display:flex; gap:14px; margin-top:28px; flex-wrap:wrap;}
+.map-plate{background:var(--charcoal); border-radius:2px; min-height:360px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;}
+.map-plate svg{position:absolute; inset:0; width:100%; height:100%;}
+.map-plate .pin-label{position:relative; z-index:2; text-align:center; color:var(--ivory); background:rgba(28,23,18,0.72); padding:24px 30px; border:1px solid rgba(217,183,174,0.35); border-radius:2px;}
+.map-plate .pin-label .serif{font-size:1.15rem; margin-bottom:6px;}
+.map-plate .pin-label p{font-size:0.8rem; opacity:0.75;}
+
+/* ---------- instagram ---------- */
+.social-strip{padding:110px 0;}
+.social-head{text-align:center; max-width:520px; margin:0 auto 44px;}
+.social-head h2{font-size:clamp(2rem,4.2vw,2.9rem); font-style:italic; margin:14px 0 10px;}
+.social-head p{opacity:0.75; font-size:0.94rem;}
+.ig-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
+@media(min-width:640px){.ig-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:960px){.ig-grid{grid-template-columns:repeat(6,1fr);}}
+.ig-grid .photo-slot{aspect-ratio:1/1;}
+.social-handle{text-align:center; margin-top:30px; font-size:0.85rem; opacity:0.6;}
+
+/* ---------- footer ---------- */
+footer{background:var(--charcoal); color:var(--ivory); padding:90px 6vw 34px;}
+.foot-grid{display:grid; grid-template-columns:1fr; gap:50px; max-width:1180px; margin:0 auto 60px;}
+@media(min-width:800px){.foot-grid{grid-template-columns:1.2fr 1fr 1fr;}}
+.foot-brand .brand{font-size:1.5rem; letter-spacing:0.32em; margin-bottom:14px;}
+.foot-brand p{opacity:0.65; font-size:0.9rem; max-width:280px; line-height:1.6;}
+.foot-col h4{font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; opacity:0.55; margin-bottom:20px; font-family:'Manrope',sans-serif;}
+.foot-col a, .foot-col p{display:block; font-size:0.9rem; opacity:0.8; margin-bottom:12px; line-height:1.5;}
+.foot-social{display:flex; gap:16px; margin-top:6px;}
+.foot-social a{width:34px; height:34px; border:1px solid rgba(247,242,231,0.25); border-radius:50%; display:flex; align-items:center; justify-content:center;}
+.foot-bottom{max-width:1180px; margin:0 auto; padding-top:30px; border-top:1px solid rgba(247,242,231,0.14); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.75rem; opacity:0.5;}
+
+/* ---------- mobile bottom nav ---------- */
+#mobileBottomNav{
+  position:fixed; bottom:0; left:0; right:0; z-index:60; display:flex; background:var(--ivory);
+  border-top:1px solid var(--line); box-shadow:0 -8px 20px rgba(0,0,0,0.06);
+}
+@media(min-width:900px){#mobileBottomNav{display:none;}}
+#mobileBottomNav a{flex:1; text-align:center; padding:14px 6px; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--espresso); opacity:0.7;}
+#mobileBottomNav a.emph{opacity:1; background:var(--espresso); color:var(--ivory); font-weight:600;}
+
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform .9s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+@media(prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <a href="#top" class="brand" data-scroll="top">SEN</a>
+  <nav class="desktop-nav">
+    <a href="#top" data-scroll="top">Home</a>
+    <a href="#menu" data-scroll="menu">Menu</a>
+    <a href="#about" data-scroll="about">About</a>
+    <a href="#gallery" data-scroll="gallery">Gallery</a>
+    <a href="#contact" data-scroll="contact">Contact</a>
+  </nav>
+  <div class="header-right">
+    <a class="btn solid" href="#contact" data-scroll="contact">Reserve a Table</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav id="mobileNav" aria-hidden="true">
+  <a href="#top" data-scroll="top">Home</a>
+  <a href="#menu" data-scroll="menu">Menu</a>
+  <a href="#about" data-scroll="about">About</a>
+  <a href="#gallery" data-scroll="gallery">Gallery</a>
+  <a href="#contact" data-scroll="contact">Contact</a>
+  <a class="btn on-dark solid" href="#contact" data-scroll="contact">Reserve a Table</a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="photo-slot filled" data-slot="hero" aria-label="Restaurant interior photo — click to replace">
+    <img src="Restaurant/resturent.jpg" alt="Sen restaurant interior">
+  </div>
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <div class="brand-mark jp">せん</div>
+    <h1>A taste of Japan,<br>served with intention.</h1>
+    <p class="lede">Modern Japanese dining in the heart of Singapore — ramen, donburi and small plates from a quiet room on Penhas Road.</p>
+    <div class="hero-ctas">
+      <a class="btn on-dark solid" href="#menu" data-scroll="menu">View Menu <span class="arrow">→</span></a>
+      <a class="btn on-dark" href="#contact" data-scroll="contact">Reserve a Table</a>
+    </div>
+    <div class="hero-loc">28 Penhas Road · Singapore</div>
+  </div>
+  <div class="scroll-indicator"><span>Scroll to explore</span><span class="dot"></span></div>
+</section>
+
+<!-- ================= INTRODUCTION ================= -->
+<section class="intro" id="about">
+  <div class="max intro-grid">
+    <div class="photo-slot filled intro-slot reveal" data-slot-multi="intro">
+      <img src="Restaurant/Weixin Image_20260825162334_28_3.jpg" alt="Sen dish detail">
+    </div>
+    <div class="intro-text reveal">
+      <span class="jp jp-accent">うまい</span>
+      <div class="eyebrow">Our Philosophy</div>
+      <h2>Japanese simplicity.<br>Bold flavours.</h2>
+      <p>At Sen, Japanese-inspired dishes meet a warm, contemporary dining experience. From carefully prepared ramen and donburi to delicate sashimi and comforting sides, every plate is designed to balance flavour, texture and presentation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIGNATURES ================= -->
+<section class="signatures">
+  <div class="max">
+    <div class="sig-head reveal">
+      <div class="enso"><svg viewBox="0 0 64 64"><path d="M32 6 A26 26 0 1 1 10 46"/></svg></div>
+      <div class="eyebrow" style="text-align:center;">Signatures</div>
+      <h2 style="text-align:center;">A few of our favourites</h2>
+    </div>
+    <div class="sig-grid" id="sigGrid"></div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="menu-section dark" id="menu">
+  <div class="max">
+    <div class="menu-head reveal">
+      <div class="enso"><svg viewBox="0 0 64 64"><path d="M32 6 A26 26 0 1 1 10 46"/></svg></div>
+      <div class="eyebrow">The Menu</div>
+      <h2>What we serve</h2>
+    </div>
+    <div class="menu-tabs" role="tablist">
+      <button class="menu-tab active" data-tab="noodles">Noodles</button>
+      <button class="menu-tab" data-tab="donburi">Donburi</button>
+      <button class="menu-tab" data-tab="sides">Sides</button>
+      <button class="menu-tab" data-tab="sets">Sets</button>
+    </div>
+    <div class="menu-panel active" id="panel-noodles"></div>
+    <div class="menu-panel" id="panel-donburi"></div>
+    <div class="menu-panel" id="panel-sides"></div>
+    <div class="menu-panel" id="panel-sets">
+      <p class="sets-note">Build a set by adding any donburi or noodle dish above marked with a set price, then choose one side and one drink to complete it.</p>
+      <div class="set-sides" id="setSidesList"></div>
+      <div style="margin-top:34px;">
+        <div class="eyebrow" style="text-align:center; margin-bottom:16px;">Drinks</div>
+        <div class="set-sides">
+          <span class="set-side-pill">Green Tea — Hot / Cold</span>
+          <span class="set-side-pill">Hojicha Tea — Hot / Cold</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DISH MODAL ================= -->
+<div id="dishModal" role="dialog" aria-modal="true">
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="photo-slot" id="modalPhotoSlot">
+      <img alt="">
+    </div>
+    <div class="modal-info">
+      <h3 id="modalName"></h3>
+      <div class="price" id="modalPrice"></div>
+      <p id="modalDesc"></p>
+      <button class="btn" id="modalAddOrder">Add to Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ATMOSPHERE ================= -->
+<section class="atmosphere">
+  <div class="photo-slot filled" data-slot="atmosphere">
+    <img src="Restaurant/Weixin Image_20260825162330_27_3.jpg" alt="Sen restaurant atmosphere">
+  </div>
+  <div class="atmosphere-scrim"></div>
+  <div class="atmosphere-content reveal">
+    <div class="eyebrow on-dark">The Experience</div>
+    <h2>Come for the food.<br>Stay for the atmosphere.</h2>
+    <p>Warm lighting, natural textures and a relaxed contemporary setting make Sen a place to enjoy Japanese-inspired food at your own pace.</p>
+    <a class="btn on-dark" href="#gallery" data-scroll="gallery">Explore the Restaurant</a>
+  </div>
+</section>
+
+<!-- ================= STEP INSIDE ================= -->
+<section class="step-inside">
+  <div class="max si-grid">
+    <div class="photo-slot filled si-slot reveal" data-slot-multi="interior">
+      <img src="Restaurant/Sen restaurant interior.jpg" alt="Sen restaurant entrance">
+    </div>
+    <div class="si-text reveal">
+      <div class="eyebrow">Step Inside</div>
+      <h2>Step inside Sen</h2>
+      <p>An intimate contemporary space designed around warmth, simplicity and good food.</p>
+      <div class="si-addr"><b>28 Penhas Rd</b>Singapore 208187 · Ground Floor, ibis budget Singapore Imperial</div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=28+Penhas+Rd+Singapore+208187" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery-section" id="gallery">
+  <div class="max">
+    <div class="gallery-head reveal">
+      <div class="enso"><svg viewBox="0 0 64 64"><path d="M32 6 A26 26 0 1 1 10 46"/></svg></div>
+      <div class="eyebrow">Gallery</div>
+      <h2>Moments from Sen</h2>
+      <p>Add your own photography here — sort into Interior, Food, Dining or Details as you go.</p>
+    </div>
+    <div class="gallery-filters">
+      <button class="gfilter active" data-filter="all">All</button>
+      <button class="gfilter" data-filter="interior">Interior</button>
+      <button class="gfilter" data-filter="food">Food</button>
+      <button class="gfilter" data-filter="dining">Dining</button>
+      <button class="gfilter" data-filter="details">Details</button>
+    </div>
+    <div class="masonry" id="masonryGrid"></div>
+  </div>
+</section>
+
+<div id="lightbox">
+  <span class="lb-close" id="lbClose">&times;</span>
+  <span class="lb-nav lb-prev" id="lbPrev">&#8249;</span>
+  <img id="lbImg" src="" alt="">
+  <span class="lb-nav lb-next" id="lbNext">&#8250;</span>
+  <span class="lb-counter" id="lbCounter"></span>
+</div>
+
+<!-- ================= RESERVATION ================= -->
+<section class="reservation" id="contact">
+  <div class="max res-grid">
+    <div class="res-intro reveal">
+      <div class="enso"><svg viewBox="0 0 64 64"><path d="M32 6 A26 26 0 1 1 10 46"/></svg></div>
+      <div class="eyebrow">Reservations</div>
+      <h2>Your table awaits</h2>
+      <p>Join us for a Japanese-inspired dining experience. Fill in the form and our team will confirm your booking.</p>
+      <div class="res-call">Prefer to call? <a href="tel:+6593802405">9380 2405</a></div>
+    </div>
+    <div class="reveal">
+      <form class="res-form" id="reservationForm">
+        <div class="field"><label for="rDate">Date</label><input type="date" id="rDate" required></div>
+        <div class="field"><label for="rTime">Time</label><input type="time" id="rTime" required></div>
+        <div class="field"><label for="rGuests">Guests</label><input type="number" id="rGuests" min="1" max="20" value="2" required></div>
+        <div class="field"><label for="rPhone">Phone</label><input type="tel" id="rPhone" required></div>
+        <div class="field full"><label for="rName">Name</label><input type="text" id="rName" required></div>
+        <div class="field full"><label for="rEmail">Email</label><input type="email" id="rEmail" required></div>
+        <div class="field full"><label for="rNote">Special request (optional)</label><textarea id="rNote"></textarea></div>
+        <button type="submit" class="btn solid">Find a Table</button>
+      </form>
+      <div class="res-confirm" id="resConfirm">
+        <div class="enso in"><svg viewBox="0 0 64 64"><path d="M32 6 A26 26 0 1 1 10 46"/></svg></div>
+        <h3>Request received</h3>
+        <p id="resConfirmText">Thank you — we've noted your request for a table. This is a prototype, so no booking has actually been made; a live version would connect to Sen's reservation system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section class="location">
+  <div class="max loc-grid">
+    <div class="loc-card reveal">
+      <div class="eyebrow">Find Sen</div>
+      <h2>Find Sen</h2>
+      <div class="rating-row"><span class="stars">4.2 ★</span><span class="count">47+ Reviews</span></div>
+      <div class="loc-detail"><span class="label">Address</span><span>28 Penhas Rd, Singapore 208187<br>Ground Floor, ibis budget Singapore Imperial</span></div>
+      <div class="loc-detail"><span class="label">Phone</span><span>9380 2405</span></div>
+      <div class="loc-detail"><span class="label">Hours</span><span class="opening-note">Recent visitor reports note dinner service closing around 10pm — please check current opening hours before visiting.</span></div>
+      <div class="loc-ctas">
+        <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=28+Penhas+Rd+Singapore+208187" target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn" href="tel:+6593802405">Call Sen</a>
+      </div>
+    </div>
+    <div class="map-plate reveal">
+      <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+        <rect width="600" height="400" fill="#241C15"/>
+        <g stroke="#3B2A20" stroke-width="1">
+          <line x1="0" y1="80" x2="600" y2="80"/><line x1="0" y1="160" x2="600" y2="160"/>
+          <line x1="0" y1="240" x2="600" y2="240"/><line x1="0" y1="320" x2="600" y2="320"/>
+          <line x1="100" y1="0" x2="100" y2="400"/><line x1="250" y1="0" x2="250" y2="400"/>
+          <line x1="400" y1="0" x2="400" y2="400"/><line x1="500" y1="0" x2="500" y2="400"/>
+        </g>
+        <circle cx="300" cy="200" r="9" fill="#D9B7AE"/>
+        <circle cx="300" cy="200" r="22" fill="none" stroke="#D9B7AE" stroke-width="1.4" opacity="0.5"/>
+      </svg>
+      <div class="pin-label">
+        <div class="serif">ibis budget Singapore Imperial</div>
+        <p>Ground Floor · 28 Penhas Road</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="brand">SEN</div>
+      <p>Modern Japanese dining on Penhas Road, Singapore.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Navigate</h4>
+      <a href="#top" data-scroll="top">Home</a>
+      <a href="#menu" data-scroll="menu">Menu</a>
+      <a href="#about" data-scroll="about">About</a>
+      <a href="#gallery" data-scroll="gallery">Gallery</a>
+      <a href="#contact" data-scroll="contact">Reservations</a>
+      <a href="#contact" data-scroll="contact">Contact</a>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <p>28 Penhas Rd, Singapore 208187</p>
+      <p>9380 2405</p>
+      <div class="foot-social">
+        <a href="#" aria-label="Instagram" onclick="return false;">IG</a>
+        <a href="#" aria-label="Facebook" onclick="return false;">FB</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Sen Restaurant. All rights reserved.</span>
+    <span>Prototype build — not a live site.</span>
+  </div>
+</footer>
+
+<nav id="mobileBottomNav">
+  <a href="#top" data-scroll="top">Home</a>
+  <a href="#menu" data-scroll="menu">Menu</a>
+  <a class="emph" href="#contact" data-scroll="contact">Reserve</a>
+</nav>
+
+<script>
+/* ============ DATA (from the brief — no invented items/prices) ============ */
+const MENU = {
+  noodles: [
+    {name:'Signature Hotate Truffle Ikura Somen Noodles', ala:'22.90', set:'24.90', desc:'Chilled somen noodles with scallop, salmon roe and black truffle.'},
+    {name:'Tonkotsu Ramen', ala:'14.90', set:'16.90', desc:'Slow-simmered pork bone broth ramen.'},
+    {name:'Scallop Ramen', ala:'14.90', set:'16.90', desc:'Ramen topped with seared scallop.'},
+  ],
+  donburi: [
+    {name:'Wagyu Don', ala:'22.90', set:'24.90', desc:'Wagyu beef served over steamed rice.'},
+    {name:'Gyu Don', ala:'17.90', set:'19.90', desc:'Simmered beef and onion over steamed rice.'},
+    {name:'Soft Shell Crab Curry Don', ala:'14.90', set:'16.90', desc:'Soft shell crab with Japanese curry over rice.'},
+    {name:'Burnt Orange Salmon Mentai Don', ala:'14.90', set:'16.90', desc:'Torched salmon with mentaiko sauce over rice.'},
+    {name:'Unagi Nori Don', ala:'14.90', set:'16.90', desc:'Grilled eel and nori over steamed rice.'},
+    {name:'Chicken Katsu Curry Don', ala:'13.90', set:'15.90', desc:'Crumbed chicken cutlet with Japanese curry over rice.'},
+    {name:'Pork Katsu Curry Don', ala:'13.90', set:'15.90', desc:'Crumbed pork cutlet with Japanese curry over rice.'},
+    {name:'Ebi Curry Don', ala:'12.90', set:'14.90', desc:'Prawn with Japanese curry over steamed rice.'},
+    {name:'Karaage Don', ala:'11.90', set:'13.90', desc:'Japanese fried chicken over steamed rice.'},
+    {name:'Tempura Moriawase', ala:'11.90', set:'13.90', desc:'Assorted tempura over steamed rice.'},
+  ],
+  sides: [
+    {name:'Chicken Yakitori (3pcs)', ala:'5.90'},
+    {name:'Chicken Karaage (6pcs)', ala:'6.90'},
+    {name:'Gyoza (6pcs)', ala:'7.90'},
+    {name:'Takoyaki (6pcs)', ala:'7.90'},
+    {name:'Squid Tentacles', ala:'6.90'},
+    {name:'Edamame', ala:'4.90'},
+    {name:'Cold Tofu with Shoyu', ala:'4.90'},
+    {name:'Ozaki Stick', ala:'5.90'},
+    {name:'Truffle Fries', ala:'5.90'},
+    {name:'Truffle Tobiko Tamago', ala:'9.90'},
+    {name:'Hyogo Oysters (Half)', ala:'31.00'},
+    {name:'Hyogo Oysters (Full)', ala:'69.00'},
+    {name:'Salmon Sashimi (4pcs)', ala:'8.90'},
+    {name:'Hamachi Sashimi (4pcs)', ala:'12.90'},
+  ],
+};
+const SET_SIDES = ['Chicken Karaage — 3pcs','Gyoza — 3pcs','Cold Tofu with Shoyu','Takoyaki — 3pcs','Squid Tentacles','Edamame','Onsen Egg — +$1.50','Pearl Rice — +$2.90'];
+const SIGNATURES = ['Signature Hotate Truffle Ikura Somen Noodles','Tonkotsu Ramen','Burnt Orange Salmon Mentai Don','Chicken Katsu Curry Don','Gyu Don','Wagyu Don'];
+const FOOD_IMAGES = [
+  'Restaurant/Weixin Image_20260825162334_28_3.jpg',
+  'Restaurant/Weixin Image_20260825162337_29_3.jpg',
+  'Restaurant/Weixin Image_20260825162342_30_3.jpg',
+  'Restaurant/Weixin Image_20260825162349_32_3.jpg',
+  'Restaurant/Weixin Image_20260825162345_31_3.jpg',
+  'Restaurant/Weixin Image_20260825162334_28_3.jpg'
+];
+const INTERIOR_IMAGES = [
+  'Restaurant/resturent.jpg',
+  'Restaurant/Sen restaurant interior.jpg',
+  'Restaurant/Weixin Image_20260825162330_27_3.jpg'
+];
+
+/* ============ mobile nav + smooth in-page scroll ============ */
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileNav = document.getElementById('mobileNav');
+hamburgerBtn.addEventListener('click', () => {
+  const open = mobileNav.classList.toggle('open');
+  hamburgerBtn.classList.toggle('open', open);
+  hamburgerBtn.setAttribute('aria-expanded', open);
+  mobileNav.setAttribute('aria-hidden', !open);
+});
+document.querySelectorAll('[data-scroll]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    mobileNav.classList.remove('open'); hamburgerBtn.classList.remove('open');
+    const id = link.getAttribute('data-scroll');
+    const target = id === 'top' ? document.body : document.getElementById(id);
+    if (target) { target.scrollIntoView({behavior:'smooth', block:'start'}); history.replaceState(null,'','#'+id); }
+  });
+});
+
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 60));
+
+/* hero cinematic zoom on load */
+window.addEventListener('load', () => {
+  setTimeout(() => document.querySelector('.hero').classList.add('zoomed'), 200);
+});
+
+/* ============ reveal + ensō on scroll ============ */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const enso = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); enso.unobserve(e.target); } });
+}, {threshold:0.5});
+document.querySelectorAll('.enso').forEach(el=>enso.observe(el));
+
+/* ============ single photo slots (hero / intro / atmosphere / interior / modal) ============ */
+function wireSlot(slot){
+  const input = slot.querySelector('input[type=file]');
+  const img = slot.querySelector('img');
+  return {slot, input, img};
+}
+document.querySelectorAll('.photo-slot').forEach(wireSlot);
+
+/* ============ build signature cards ============ */
+const sigGrid = document.getElementById('sigGrid');
+function findDish(name){
+  for(const cat in MENU){ const f = MENU[cat].find(d=>d.name===name); if(f) return {...f, cat}; }
+  return null;
+}
+SIGNATURES.forEach((name, index) => {
+  const d = findDish(name);
+  if(!d) return;
+  const card = document.createElement('div');
+  card.className = 'sig-card';
+  card.innerHTML = `
+    <div class="photo-slot filled sig-slot" data-slot-multi="sig">
+      <img src="${FOOD_IMAGES[index]}" alt="${d.name}">
+    </div>
+    <div class="row"><h3>${d.name}</h3><span class="price">S$${d.ala} / S$${d.set}</span></div>
+    <p class="desc">${d.desc}</p>
+    <span class="view-link">View in Menu</span>
+  `;
+  wireSlot(card.querySelector('.photo-slot'));
+  card.addEventListener('click', (e) => {
+    if(e.target.closest('.photo-slot')) return;
+    openDishModal(d);
+  });
+  sigGrid.appendChild(card);
+});
+
+/* ============ build menu panels ============ */
+function buildPanel(cat){
+  const panel = document.getElementById('panel-'+cat);
+  MENU[cat].forEach(d => {
+    const row = document.createElement('div');
+    row.className = 'menu-item';
+    row.innerHTML = `
+      <div><div class="mi-name">${d.name}</div>${d.desc ? `<div class="mi-note">${d.desc}</div>` : ''}</div>
+      <div class="mi-price">S$${d.ala}${d.set ? `<small>Set S$${d.set}</small>` : ''}</div>
+    `;
+    row.addEventListener('click', () => openDishModal(d));
+    panel.appendChild(row);
+  });
+}
+['noodles','donburi','sides'].forEach(buildPanel);
+SET_SIDES.forEach(s => {
+  const pill = document.createElement('span');
+  pill.className = 'set-side-pill';
+  pill.textContent = s;
+  document.getElementById('setSidesList').appendChild(pill);
+});
+
+/* menu tabs */
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-'+tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============ dish modal ============ */
+const dishModal = document.getElementById('dishModal');
+const modalPhotoSlot = document.getElementById('modalPhotoSlot');
+wireSlot(modalPhotoSlot);
+function openDishModal(d){
+  document.getElementById('modalName').textContent = d.name;
+  document.getElementById('modalPrice').textContent = d.set ? `S$${d.ala} · Set S$${d.set}` : `S$${d.ala}`;
+  document.getElementById('modalDesc').textContent = d.desc || '';
+  modalPhotoSlot.classList.add('filled');
+  modalPhotoSlot.querySelector('img').src = FOOD_IMAGES[Math.max(0, MENU.noodles.indexOf(d)) % FOOD_IMAGES.length];
+  dishModal.classList.add('open');
+}
+document.getElementById('modalClose').addEventListener('click', () => dishModal.classList.remove('open'));
+document.getElementById('modalOverlay').addEventListener('click', () => dishModal.classList.remove('open'));
+document.getElementById('modalAddOrder').addEventListener('click', function(){
+  this.textContent = 'Added ✓';
+  setTimeout(()=>{ this.textContent = 'Add to Order'; }, 1400);
+});
+
+/* ============ gallery masonry ============ */
+const GALLERY_SEED = [
+  {cat:'interior', h:'tall', image:INTERIOR_IMAGES[0]}, {cat:'food', h:'short', image:FOOD_IMAGES[0]}, {cat:'dining', h:'med', image:INTERIOR_IMAGES[1]},
+  {cat:'details', h:'short', image:'Restaurant/Weixin Image_20260825162330_27_3.jpg'}, {cat:'food', h:'tall', image:FOOD_IMAGES[1]}, {cat:'interior', h:'med', image:INTERIOR_IMAGES[2]},
+  {cat:'dining', h:'short', image:FOOD_IMAGES[2]}, {cat:'food', h:'med', image:FOOD_IMAGES[3]}, {cat:'details', h:'tall', image:FOOD_IMAGES[4]},
+];
+const masonryGrid = document.getElementById('masonryGrid');
+let lightboxItems = [];
+
+function buildMasonry(){
+  masonryGrid.innerHTML = '';
+  GALLERY_SEED.forEach((g, i) => {
+    const item = document.createElement('div');
+    item.className = 'masonry-item';
+    item.dataset.cat = g.cat;
+    item.dataset.h = g.h;
+    item.innerHTML = `
+      <div class="photo-slot filled" data-slot-multi="gallery">
+        <img src="${g.image}" alt="${g.cat} photo">
+        <span class="cat-tag">${g.cat}</span>
+      </div>
+    `;
+    const slotObj = wireSlot(item.querySelector('.photo-slot'));
+    slotObj.img.addEventListener('click', (e) => {
+      if(slotObj.slot.classList.contains('filled')){ e.stopPropagation(); openLightbox(slotObj.img.src, g.cat); }
+    });
+    masonryGrid.appendChild(item);
+  });
+  applyFilter(currentFilter);
+}
+let currentFilter = 'all';
+function applyFilter(f){
+  currentFilter = f;
+  document.querySelectorAll('.masonry-item').forEach(item => {
+    item.style.display = (f === 'all' || item.dataset.cat === f) ? '' : 'none';
+  });
+}
+document.querySelectorAll('.gfilter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.gfilter').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilter(btn.dataset.filter);
+  });
+});
+buildMasonry();
+
+/* lightbox */
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCounter = document.getElementById('lbCounter');
+let lbIndex = 0;
+function currentFilledSrcs(){
+  return [...masonryGrid.querySelectorAll('.photo-slot.filled img')].map(i=>i.src);
+}
+function openLightbox(src){
+  const srcs = currentFilledSrcs();
+  lbIndex = srcs.indexOf(src);
+  renderLightbox(srcs);
+  lightbox.classList.add('open');
+}
+function renderLightbox(srcs){
+  lbImg.src = srcs[lbIndex];
+  lbCounter.textContent = String(lbIndex+1).padStart(2,'0') + ' / ' + String(srcs.length).padStart(2,'0');
+}
+document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.remove('open'));
+document.getElementById('lbPrev').addEventListener('click', () => { const s=currentFilledSrcs(); lbIndex=(lbIndex-1+s.length)%s.length; renderLightbox(s); });
+document.getElementById('lbNext').addEventListener('click', () => { const s=currentFilledSrcs(); lbIndex=(lbIndex+1)%s.length; renderLightbox(s); });
+lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) lightbox.classList.remove('open'); });
+document.addEventListener('keydown', (e) => {
+  if(!lightbox.classList.contains('open')) return;
+  if(e.key === 'Escape') lightbox.classList.remove('open');
+  if(e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+  if(e.key === 'ArrowRight') document.getElementById('lbNext').click();
+});
+
+/* ============ reservation form ============ */
+document.getElementById('reservationForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('rName').value;
+  const date = document.getElementById('rDate').value;
+  const time = document.getElementById('rTime').value;
+  const guests = document.getElementById('rGuests').value;
+  document.getElementById('resConfirmText').textContent =
+    `Thank you${name ? ', ' + name : ''} — we've noted your request for ${guests} guest${guests==1?'':'s'}${date?' on '+date:''}${time?' at '+time:''}. This is a prototype, so no booking has actually been made; a live version would connect to Sen's reservation system.`;
+  this.style.display = 'none';
+  document.getElementById('resConfirm').classList.add('show');
+});
+</script>
+
+</body>
+</html>
